@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Mode 9: Lucky Dice — Felt Casino Table & Oversized Tumbling Dice
+   ========================================================================== */
+
+.dice-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.dice-table {
+  width: 100%;
+  max-width: 780px;
+  padding: var(--space-6);
+  border-radius: 24px;
+  background-color: #102B22;
+  border: 6px solid #7A541C;
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 3px var(--accent-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.dice-tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 56px);
+  padding: var(--space-4) 0;
+  min-height: 150px;
+}
+
+.die-cube {
+  width: 112px;
+  height: 112px;
+  padding: 16px;
+  border-radius: 18px;
+  background-color: #FFF8EC;
+  border: 3px solid #D9C498;
+  box-shadow: 0 9px 0 #C7B07E;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  transition: transform 140ms ease;
+}
+
+.die-cube--crimson {
+  background-color: var(--accent-primary);
+  border-color: #B84253;
+  box-shadow: 0 9px 0 #5E1721;
+}
+
+.die-pip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #142620;
+  opacity: 0;
+}
+.die-cube--crimson .die-pip {
+  background-color: #FFF8EC;
+}
+.die-pip.is-on {
+  opacity: 1;
+}
+
+.die-cube.is-rolling {
+  animation: diceTumble 240ms linear infinite;
+}
+.die-cube--crimson.is-rolling {
+  animation-direction: reverse;
+}
+
+.dice-readout {
+  padding: 0.55rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-deep);
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold-strong);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+@keyframes diceTumble {
+  0%   { transform: rotate(0deg) translateY(0px) scale(1); }
+  25%  { transform: rotate(16deg) translateY(-10px) scale(1.06); }
+  50%  { transform: rotate(-14deg) translateY(2px) scale(0.98); }
+  75%  { transform: rotate(10deg) translateY(-8px) scale(1.04); }
+  100% { transform: rotate(0deg) translateY(0px) scale(1); }
+}
+
+@media (max-width: 520px) {
+  .die-cube { width: 88px; height: 88px; padding: 12px; }
+  .die-pip { width: 14px; height: 14px; }
+}

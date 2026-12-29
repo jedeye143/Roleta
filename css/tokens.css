@@ -1,0 +1,268 @@
+/* ==========================================================================
+   GIFT FEST! — Design Tokens & 4 Clean Festive Themes (Zero Gradients)
+   Warm, crisp, legible party-app palettes designed for laptops & big TVs.
+   ========================================================================== */
+
+:root {
+  /* Clean Modern Typography (straight lining numerals, crisp legibility) */
+  --font-display: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Friendly Modern Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Full-Width Layout */
+  --header-height: 64px;
+  --gutter: clamp(20px, 3.5vw, 56px);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+
+  /* Soft crisp flat elevation */
+  --shadow-sm: 0 1px 2px rgba(16, 28, 25, 0.06);
+  --shadow-md: 0 6px 18px rgba(16, 28, 25, 0.08);
+  --shadow-lg: 0 16px 40px rgba(16, 28, 25, 0.16);
+
+  --anim-scale: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 0: 2026 Year-End Thanksgiving — Church Sanctuary Blue (Default)
+   Crisp Sanctuary White, Deep Royal Blue band, Sapphire & Warm Gold
+   -------------------------------------------------------------------------- */
+[data-theme="thanksgiving-blue"] {
+  --bg-deep: #F3F6FB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #E5ECF7;
+  --bg-band: #10264C;
+  --bg-band-alt: #193A73;
+  --bg-band-deep: #091730;
+  --bg-band-text: #F8FAFF;
+  --bg-band-muted: #B8CBEB;
+
+  --accent-primary: #1D4E9E;
+  --accent-primary-hover: #2660BF;
+  --accent-primary-lip: #113166;
+  --accent-gold: #E8C368;
+  --accent-gold-strong: #F5D98B;
+  --accent-gold-lip: #B59038;
+  --accent-gold-dim: #F7EED4;
+  --accent-secondary: #10264C;
+
+  --text-primary: #10203D;
+  --text-secondary: #3E5378;
+  --text-muted: #677A9C;
+  --text-on-gold: #10203D;
+  --text-on-primary: #FFFFFF;
+
+  --border-subtle: #D5DFEE;
+  --border-strong: #B0C1DC;
+
+  --snow-color: #FFFFFF;
+  --sparkle-color: #E8C368;
+
+  --status-success: #1D7A51;
+  --status-warning: #B57A12;
+  --status-danger: #B32E3C;
+  --status-info: #1D4E9E;
+
+  --wheel-colors: #1D4E9E, #122B54, #D9A63B, #2B6CB0, #1E3A70, #C48A1E, #3B7EC4, #145E73;
+  --confetti-colors: #1D4E9E, #E8C368, #FFFFFF, #2B6CB0, #F5D98B, #10264C;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 1: Classic Holiday (Default)
+   Warm Ivory canvas, Deep Emerald band, Burgundy accent, Champagne Gold
+   -------------------------------------------------------------------------- */
+[data-theme="classic-holiday"],
+[data-theme="classic-christmas"] {
+  --bg-deep: #F6F1E6;          /* Main page canvas: warm festive ivory */
+  --bg-surface: #FFFFFF;       /* Crisp white cards/panels */
+  --bg-surface-alt: #EFE8D9;   /* Soft linen hover / secondary surface */
+  --bg-band: #12382D;          /* Deep emerald hero/stage band */
+  --bg-band-alt: #1A4A3C;      /* Slightly lighter emerald accent */
+  --bg-band-deep: #0B211A;     /* Deepest stage inset */
+  --bg-band-text: #FFF8EC;     /* Ivory text on emerald */
+  --bg-band-muted: #BFD2C9;    /* Soft sage muted text on emerald */
+
+  --accent-primary: #8E2635;
+  --accent-primary-hover: #A62F41;
+  --accent-primary-lip: #5E1721;
+  --accent-gold: #E8C879;
+  --accent-gold-strong: #F4DA98;
+  --accent-gold-lip: #B5923D;
+  --accent-gold-dim: #F7ECCD;
+  --accent-secondary: #12382D;
+
+  --text-primary: #142620;
+  --text-secondary: #43574F;
+  --text-muted: #6C7D76;
+  --text-on-gold: #15241E;
+  --text-on-primary: #FFF8EC;
+
+  --border-subtle: #E2D9C5;
+  --border-strong: #C9BD9E;
+
+  --snow-color: #FFFFFF;
+  --sparkle-color: #E8C879;
+
+  --status-success: #1D7A51;
+  --status-warning: #B57A12;
+  --status-danger: #B32E3C;
+  --status-info: #25638A;
+
+  --wheel-colors: #9E2438, #1D6A4E, #D99B26, #224E8A, #6E2D7A, #186E75, #C4454D, #2E7D5B;
+  --confetti-colors: #E8C879, #9E2438, #1D6A4E, #224E8A, #6E2D7A, #186E75, #C4454D;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 2: Winter Wonderland
+   Crisp Frost White, Deep Slate Blue band, Ice Blue & Silver
+   -------------------------------------------------------------------------- */
+[data-theme="winter-wonderland"] {
+  --bg-deep: #F1F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #E4EDF5;
+  --bg-band: #16334A;
+  --bg-band-alt: #214969;
+  --bg-band-deep: #0D2030;
+  --bg-band-text: #F7FBFF;
+  --bg-band-muted: #B9D1E6;
+
+  --accent-primary: #2B6C96;
+  --accent-primary-hover: #367FAD;
+  --accent-primary-lip: #194563;
+  --accent-gold: #CFE6F7;
+  --accent-gold-strong: #E6F3FC;
+  --accent-gold-lip: #8BB6D6;
+  --accent-gold-dim: #E2EFF9;
+  --accent-secondary: #16334A;
+
+  --text-primary: #122638;
+  --text-secondary: #3E586F;
+  --text-muted: #688096;
+  --text-on-gold: #102536;
+  --text-on-primary: #FFFFFF;
+
+  --border-subtle: #D5E2ED;
+  --border-strong: #B4C8D9;
+
+  --snow-color: #FFFFFF;
+  --sparkle-color: #7BB9E0;
+
+  --status-success: #1F7A6F;
+  --status-warning: #B3831E;
+  --status-danger: #B83E4D;
+  --status-info: #2B6C96;
+
+  --wheel-colors: #26597D, #4C87AE, #6F9EC0, #193E59, #36729B, #88B4D1, #2D7A8A, #5299C4;
+  --confetti-colors: #16334A, #4C87AE, #9CC9E8, #D6E8F5, #FFFFFF, #2B6C96;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 3: Elegant Gold
+   Warm Alabaster, Charcoal Black band, Burnished Gold
+   -------------------------------------------------------------------------- */
+[data-theme="elegant-gold"] {
+  --bg-deep: #F5F2EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #EAE4D8;
+  --bg-band: #181510;
+  --bg-band-alt: #28221A;
+  --bg-band-deep: #0E0C09;
+  --bg-band-text: #FFF9EE;
+  --bg-band-muted: #CFC4AE;
+
+  --accent-primary: #8C6A26;
+  --accent-primary-hover: #A67E30;
+  --accent-primary-lip: #5C4516;
+  --accent-gold: #E5C168;
+  --accent-gold-strong: #F2D68A;
+  --accent-gold-lip: #B08B32;
+  --accent-gold-dim: #F5EBD0;
+  --accent-secondary: #181510;
+
+  --text-primary: #1A1610;
+  --text-secondary: #4E4537;
+  --text-muted: #786D5B;
+  --text-on-gold: #181510;
+  --text-on-primary: #FFF9EE;
+
+  --border-subtle: #E2DACB;
+  --border-strong: #C9BFA9;
+
+  --snow-color: #FFFFFF;
+  --sparkle-color: #D4AD4E;
+
+  --status-success: #257A52;
+  --status-warning: #A87614;
+  --status-danger: #A63636;
+  --status-info: #376182;
+
+  --wheel-colors: #2E2618, #8C6A26, #D9AD4E, #1D1810, #694F1C, #B88B2E, #4A3918, #E5C168;
+  --confetti-colors: #181510, #E5C168, #A67E30, #F2D68A, #FFFFFF, #6E5420;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 4: Year-End Celebration
+   Soft Pearl, Midnight Navy band, Royal Plum & Warm Gold
+   -------------------------------------------------------------------------- */
+[data-theme="year-end-celebration"] {
+  --bg-deep: #F3F2F8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #E7E4F2;
+  --bg-band: #1B1E42;
+  --bg-band-alt: #2A2E5E;
+  --bg-band-deep: #11132B;
+  --bg-band-text: #FCF8FF;
+  --bg-band-muted: #C2C0E0;
+
+  --accent-primary: #6D2F7A;
+  --accent-primary-hover: #833B92;
+  --accent-primary-lip: #481D52;
+  --accent-gold: #EFC96E;
+  --accent-gold-strong: #F7DC96;
+  --accent-gold-lip: #B89137;
+  --accent-gold-dim: #F7EFD6;
+  --accent-secondary: #1B1E42;
+
+  --text-primary: #171833;
+  --text-secondary: #48466E;
+  --text-muted: #706E94;
+  --text-on-gold: #15142B;
+  --text-on-primary: #FFFFFF;
+
+  --border-subtle: #DCD8EB;
+  --border-strong: #BEBAD4;
+
+  --snow-color: #FFFFFF;
+  --sparkle-color: #EFC96E;
+
+  --status-success: #1F7A61;
+  --status-warning: #AD7A14;
+  --status-danger: #B8354E;
+  --status-info: #375CA8;
+
+  --wheel-colors: #6D2F7A, #26316B, #D9A63B, #4A1F5E, #384487, #8E3F9C, #2A5B8C, #B58E3C;
+  --confetti-colors: #1B1E42, #6D2F7A, #EFC96E, #384487, #FFFFFF, #B86BC9;
+}

@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Mode 8: Balloon Pop — Floating Balloons + Burst Shards & Name Tag Reveal
+   ========================================================================== */
+
+.balloon-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.balloon-grid {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5) var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.balloon-btn {
+  position: relative;
+  width: 96px;
+  height: 138px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: balloonBob 3.4s ease-in-out infinite;
+  transition: transform 180ms var(--ease-spring), opacity 220ms;
+}
+
+.balloon-btn:nth-child(2n) { animation-delay: -1.1s; }
+.balloon-btn:nth-child(3n) { animation-delay: -2.2s; }
+
+.balloon-btn:hover:not(:disabled):not(.is-inflating):not(.is-popping) {
+  transform: translateY(-10px) scale(1.08);
+}
+
+/* 8 Vibrant Party Balloon Colors */
+.balloon-btn[data-bcolor="0"] { --b-color: #C43045; }
+.balloon-btn[data-bcolor="1"] { --b-color: #1E7A58; }
+.balloon-btn[data-bcolor="2"] { --b-color: #D99B26; }
+.balloon-btn[data-bcolor="3"] { --b-color: #275CA6; }
+.balloon-btn[data-bcolor="4"] { --b-color: #82358F; }
+.balloon-btn[data-bcolor="5"] { --b-color: #1C858E; }
+.balloon-btn[data-bcolor="6"] { --b-color: #D9534F; }
+.balloon-btn[data-bcolor="7"] { --b-color: #368F6B; }
+
+.balloon-body {
+  position: relative;
+  width: 82px;
+  height: 98px;
+  border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+  background-color: var(--b-color);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset -8px -10px 0 rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.balloon-body::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 14px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.34);
+  transform: rotate(-18deg);
+}
+
+.balloon-num {
+  position: relative;
+  z-index: 2;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #101C19;
+  border: 2px solid #FFF8EC;
+  color: #FFF8EC;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.balloon-knot {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 9px solid var(--b-color);
+  margin-top: -2px;
+  transition: opacity 140ms ease;
+}
+
+.balloon-string {
+  width: 2px;
+  height: 30px;
+  background-color: rgba(255, 248, 236, 0.65);
+  transition: opacity 140ms ease;
+}
+
+/* Stage 1: Quick inflate squeeze before burst */
+.balloon-btn.is-inflating {
+  animation: none;
+}
+.balloon-btn.is-inflating .balloon-body {
+  transform: scale(1.18, 0.92);
+}
+
+/* Stage 2: POP! Hide balloon and fly radial burst shards + reveal name card */
+.balloon-btn.is-popping {
+  animation: none;
+  z-index: 10;
+}
+.balloon-btn.is-popping .balloon-body {
+  transform: scale(1.55);
+  opacity: 0;
+}
+.balloon-btn.is-popping .balloon-knot,
+.balloon-btn.is-popping .balloon-string {
+  opacity: 0;
+}
+
+/* 8 Radial Burst Shards */
+.balloon-shards {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.balloon-shard {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px;
+  border-radius: 3px;
+  background-color: var(--b-color);
+  border: 1px solid #FFF8EC;
+}
+
+.balloon-btn.is-popping .balloon-shards {
+  opacity: 1;
+}
+
+.balloon-btn.is-popping .balloon-shard--0 { animation: shardFly0 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.balloon-btn.is-popping .balloon-shard--1 { animation: shardFly1 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; background-color: #F4DC9A; }
+.balloon-btn.is-popping .balloon-shard--2 { animation: shardFly2 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.balloon-btn.is-popping .balloon-shard--3 { animation: shardFly3 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; background-color: #FFF8EC; }
+.balloon-btn.is-popping .balloon-shard--4 { animation: shardFly4 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.balloon-btn.is-popping .balloon-shard--5 { animation: shardFly5 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; background-color: #F4DC9A; }
+.balloon-btn.is-popping .balloon-shard--6 { animation: shardFly6 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.balloon-btn.is-popping .balloon-shard--7 { animation: shardFly7 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; background-color: #FFF8EC; }
+
+/* Pop-out Name Tag (like the Mystery Envelope card!) */
+.balloon-name-tag {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.4);
+  min-width: 112px;
+  max-width: 156px;
+  padding: 0.48rem 0.65rem;
+  border-radius: 8px;
+  background-color: #FFF8EC;
+  border: 2px solid var(--accent-gold);
+  color: #142620;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.18;
+  word-break: break-word;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.balloon-btn.is-popping .balloon-name-tag {
+  animation: nameTagPop calc(420ms * var(--anim-scale)) var(--ease-spring) forwards;
+}
+
+@keyframes nameTagPop {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.4) translateY(10px); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.06) translateY(-6px); }
+}
+
+@keyframes shardFly0 { to { transform: translate(0, -56px) rotate(90deg) scale(0.3); opacity: 0; } }
+@keyframes shardFly1 { to { transform: translate(42px, -42px) rotate(140deg) scale(0.3); opacity: 0; } }
+@keyframes shardFly2 { to { transform: translate(58px, 0) rotate(190deg) scale(0.3); opacity: 0; } }
+@keyframes shardFly3 { to { transform: translate(42px, 42px) rotate(220deg) scale(0.3); opacity: 0; } }
+@keyframes shardFly4 { to { transform: translate(0, 56px) rotate(270deg) scale(0.3); opacity: 0; } }
+@keyframes shardFly5 { to { transform: translate(-42px, 42px) rotate(-140deg) scale(0.3); opacity: 0; } }
+@keyframes shardFly6 { to { transform: translate(-58px, 0) rotate(-190deg) scale(0.3); opacity: 0; } }
+@keyframes shardFly7 { to { transform: translate(-42px, -42px) rotate(-90deg) scale(0.3); opacity: 0; } }
+
+@keyframes balloonBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 600px) {
+  .balloon-btn { width: 76px; height: 114px; }
+  .balloon-body { width: 66px; height: 78px; }
+  .balloon-string { height: 22px; }
+}

@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Mode 7: Prize Plinko — Arcade Peg Board (Zero Gradients)
+   ========================================================================== */
+
+.plinko-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.plinko-board-frame {
+  width: 100%;
+  max-width: 780px;
+  padding: 12px;
+  border-radius: 18px;
+  background-color: #101A17;
+  border: 4px solid var(--accent-gold);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.34);
+}
+
+.plinko-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  background-color: #0D231C;
+}

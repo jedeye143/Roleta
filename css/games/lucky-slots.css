@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Mode 3: Holiday Lucky Slots — Tactile Ivory-Drum Cabinet & Lever (Zero Gradients)
+   ========================================================================== */
+
+.slots-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.slot-stage {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 42px;
+}
+
+.slot-cabinet {
+  position: relative;
+  width: 100%;
+  padding: var(--space-5);
+  border-radius: 20px;
+  background-color: var(--bg-deep);
+  border: 4px solid var(--accent-gold);
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.34);
+}
+
+.slot-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  background-color: var(--accent-primary);
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold-strong);
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-5);
+}
+
+.slot-bulbs {
+  display: flex;
+  gap: 6px;
+}
+.slot-bulbs i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-gold-strong);
+  animation: slotBulb 1.2s ease-in-out infinite alternate;
+}
+.slot-bulbs i:nth-child(even) {
+  animation-delay: 0.6s;
+}
+
+.slot-reels-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background-color: #09130F;
+  border: 3px solid var(--border-strong);
+}
+
+/* Crisp center payline with side markers */
+.slot-payline {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 50%;
+  height: 78px;
+  transform: translateY(-50%);
+  border-top: 3px solid var(--accent-primary);
+  border-bottom: 3px solid var(--accent-primary);
+  pointer-events: none;
+  z-index: 5;
+}
+.slot-payline::before,
+.slot-payline::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+.slot-payline::before {
+  left: -2px;
+  border-left: 14px solid var(--accent-gold);
+}
+.slot-payline::after {
+  right: -2px;
+  border-right: 14px solid var(--accent-gold);
+}
+
+/* Bright ivory paper drums */
+.slot-reel {
+  position: relative;
+  height: 228px;
+  border-radius: 10px;
+  background-color: #FFF8EC;
+  border: 3px solid #D9C498;
+  overflow: hidden;
+  box-shadow: inset 0 12px 0 rgba(16, 28, 25, 0.1), inset 0 -12px 0 rgba(16, 28, 25, 0.1);
+}
+
+/* Subtle top/bottom shade bands */
+.slot-reel::before,
+.slot-reel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 74px;
+  z-index: 3;
+  pointer-events: none;
+  background-color: rgba(16, 28, 25, 0.16);
+}
+.slot-reel::before { top: 0; }
+.slot-reel::after { bottom: 0; }
+
+.slot-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.slot-cell {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.7rem;
+  text-align: center;
+  font-size: clamp(0.95rem, 1.8vw, 1.32rem);
+  font-weight: 800;
+  color: #142620;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: 1px solid #E8DEC8;
+}
+
+.slot-reel.is-locked {
+  border-color: var(--accent-gold);
+  animation: slotStopBounce 240ms var(--ease-spring);
+}
+.slot-reel.is-locked .slot-cell--winner {
+  color: var(--accent-primary);
+  background-color: #F7ECCD;
+}
+
+/* Mechanical Side Lever */
+.slot-lever {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 150px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.slot-lever__base {
+  width: 22px;
+  height: 44px;
+  border-radius: 0 8px 8px 0;
+  background-color: var(--accent-gold);
+  border: 2px solid #5B4316;
+  border-left: none;
+}
+.slot-lever__arm {
+  position: absolute;
+  bottom: 36px;
+  left: 14px;
+  width: 8px;
+  height: 92px;
+  border-radius: 4px;
+  background-color: #E2DBD0;
+  border: 1px solid #6E685F;
+  transform-origin: bottom center;
+  transition: transform 240ms var(--ease-spring);
+}
+.slot-lever__knob {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  border: 3px solid var(--accent-gold-strong);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+.slot-lever.is-pulled .slot-lever__arm {
+  transform: rotate(36deg) scaleY(0.84);
+}
+
+.slot-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+@keyframes slotBulb {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes slotStopBounce {
+  0% { transform: translateY(7px); }
+  55% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .slot-stage { padding-right: 0; }
+  .slot-lever { display: none; }
+  .slot-cabinet { padding: var(--space-3); }
+  .slot-reels-frame { gap: 6px; padding: 8px; }
+  .slot-cell { font-size: 0.84rem; padding: 0 0.3rem; }
+  .slot-bulbs { display: none; }
+}

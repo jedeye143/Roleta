@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Mode 1: Mystery Gift Box — Crisp Flat 3D Wrapped Presents
+   ========================================================================== */
+
+.mystery-box-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.mystery-box-prompt {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  color: var(--text-primary);
+  max-width: 52ch;
+}
+
+.gift-grid {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6) var(--space-5);
+  padding: var(--space-3) var(--space-2) var(--space-2);
+}
+
+.gift-box-btn {
+  position: relative;
+  width: 118px;
+  height: 124px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  perspective: 600px;
+  transition: transform calc(220ms * var(--anim-scale)) var(--ease-spring);
+}
+
+.gift-box-btn:hover:not(:disabled):not(.is-opening):not(.is-opened) {
+  transform: translateY(-9px) scale(1.06);
+}
+
+.gift-box-btn:focus-visible {
+  outline: 2px solid var(--accent-gold-strong);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.gift-box-btn:disabled {
+  cursor: default;
+}
+
+.gift-box-btn.is-shaking {
+  animation: giftShake calc(620ms * var(--anim-scale)) ease-in-out;
+}
+
+/* Crisp Solid Color Variants (8 Vibrant Festive Combinations) */
+.gift-box-btn[data-variant="0"] { --box-main: #9E2438; --box-lid: #BA2F46; --ribbon: #F0CE7D; --ribbon-hi: #FAE3A5; }
+.gift-box-btn[data-variant="1"] { --box-main: #1D6A4E; --box-lid: #268260; --ribbon: #F0CE7D; --ribbon-hi: #FAE3A5; }
+.gift-box-btn[data-variant="2"] { --box-main: #C48A1E; --box-lid: #DB9D27; --ribbon: #8F1F32; --ribbon-hi: #B82C43; }
+.gift-box-btn[data-variant="3"] { --box-main: #224E8A; --box-lid: #2C61A8; --ribbon: #DCEBF7; --ribbon-hi: #FFFFFF; }
+.gift-box-btn[data-variant="4"] { --box-main: #6E2D7A; --box-lid: #853894; --ribbon: #F0CE7D; --ribbon-hi: #FAE3A5; }
+.gift-box-btn[data-variant="5"] { --box-main: #186E75; --box-lid: #1F8790; --ribbon: #FFF8EC; --ribbon-hi: #FFFFFF; }
+.gift-box-btn[data-variant="6"] { --box-main: #C4454D; --box-lid: #DB565E; --ribbon: #FFF8EC; --ribbon-hi: #FFFFFF; }
+.gift-box-btn[data-variant="7"] { --box-main: #2E7D5B; --box-lid: #3A966E; --ribbon: #F0CE7D; --ribbon-hi: #FAE3A5; }
+
+.gift-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 14%;
+  right: 14%;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.34);
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  right: 10px;
+  height: 76px;
+  border-radius: 7px;
+  background-color: var(--box-main);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+  background-color: var(--ribbon);
+}
+
+.gift-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 12px;
+  background-color: var(--ribbon);
+}
+
+.gift-number {
+  position: relative;
+  z-index: 2;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #101C19;
+  border: 2px solid #F6DFA0;
+  color: #FFF8EC;
+  font-weight: 700;
+  font-size: 0.86rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 22px;
+  left: 4px;
+  right: 4px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--box-lid);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  transform-origin: left bottom;
+  transition: transform calc(540ms * var(--anim-scale)) var(--ease-spring),
+              opacity calc(440ms * var(--anim-scale));
+  z-index: 3;
+}
+
+.gift-lid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+  background-color: var(--ribbon-hi);
+}
+
+.gift-bow {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 24px;
+}
+.gift-bow::before,
+.gift-bow::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 20px;
+  border: 5px solid var(--ribbon-hi);
+  border-radius: 50% 50% 10% 50%;
+}
+.gift-bow::before { left: 0; transform: rotate(-16deg); }
+.gift-bow::after { right: 0; transform: scaleX(-1) rotate(-16deg); }
+
+.gift-glow {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background-color: rgba(246, 223, 160, 0.35);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gift-box-btn.is-opening .gift-lid,
+.gift-box-btn.is-opened .gift-lid {
+  transform: translate(-18px, -46px) rotate(-36deg) scale(0.95);
+  opacity: 0;
+}
+
+.gift-box-btn.is-opening .gift-glow {
+  opacity: 1;
+  transform: scale(1.4);
+  transition: transform calc(520ms * var(--anim-scale)) var(--ease-out),
+              opacity calc(520ms * var(--anim-scale));
+}
+
+.gift-box-btn.is-opened {
+  opacity: 0.32;
+  transform: scale(0.92);
+}
+
+@keyframes giftShake {
+  0%, 100% { transform: rotate(0deg) scale(1.06); }
+  15% { transform: rotate(-7deg) scale(1.1); }
+  30% { transform: rotate(7deg) scale(1.12); }
+  45% { transform: rotate(-6deg) scale(1.12); }
+  60% { transform: rotate(6deg) scale(1.1); }
+  75% { transform: rotate(-3deg) scale(1.08); }
+}
+
+@media (max-width: 640px) {
+  .gift-grid {
+    gap: var(--space-4) var(--space-3);
+  }
+  .gift-box-btn { width: 90px; height: 98px; }
+  .gift-body { height: 60px; left: 8px; right: 8px; }
+  .gift-lid { top: 18px; height: 20px; left: 2px; right: 2px; }
+  .gift-number { min-width: 28px; height: 28px; font-size: 0.8rem; }
+}

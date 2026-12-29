@@ -1,0 +1,9 @@
+{
+  "name": "GIFT FEST! — Year-End Gift Exchange",
+  "short_name": "GIFT FEST!",
+  "description": "Premium interactive year-end gift exchange party game with 6 game modes, Secret Gifter, and Gift Order randomizer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101C19",
+  "theme_color": "#12382D"
+}

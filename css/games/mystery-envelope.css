@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Mode 5: Mystery Envelope (Crisp Flat Wax-Sealed Envelopes, Zero Gaps)
+   ========================================================================== */
+
+.envelope-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.envelope-style-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.envelope-grid {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5) var(--space-4);
+  padding: var(--space-3) var(--space-2);
+}
+
+.envelope-btn {
+  position: relative;
+  width: 148px;
+  height: 104px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  perspective: 700px;
+  transition: transform calc(220ms * var(--anim-scale)) var(--ease-spring);
+}
+
+.envelope-btn:hover:not(:disabled):not(.is-opening):not(.is-opened) {
+  transform: translateY(-7px) scale(1.05);
+}
+
+.envelope-btn:focus-visible {
+  outline: 2px solid var(--accent-gold-strong);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+/* Solid Flat Color Styles (8 Vibrant Festive Colors) */
+.envelope-btn[data-env-style="crimson"] { --env-body: #8F1F32; --env-pocket: #A6263C; --env-flap: #BF3048; --env-border: #F0CE7D; --env-seal: #F0CE7D; }
+.envelope-btn[data-env-style="emerald"] { --env-body: #165940; --env-pocket: #1D6E50; --env-flap: #258561; --env-border: #F0CE7D; --env-seal: #F0CE7D; }
+.envelope-btn[data-env-style="navy"]    { --env-body: #1C4278; --env-pocket: #235191; --env-flap: #2C62AD; --env-border: #F0CE7D; --env-seal: #F0CE7D; }
+.envelope-btn[data-env-style="gold"]    { --env-body: #B07B1B; --env-pocket: #C98E22; --env-flap: #DEA233; --env-border: #FFF8EC; --env-seal: #8F1F32; }
+.envelope-btn[data-env-style="plum"]    { --env-body: #622669; --env-pocket: #762F7E; --env-flap: #8C3B96; --env-border: #F0CE7D; --env-seal: #F0CE7D; }
+.envelope-btn[data-env-style="teal"]    { --env-body: #145D63; --env-pocket: #1A737A; --env-flap: #228B94; --env-border: #F0CE7D; --env-seal: #F0CE7D; }
+.envelope-btn[data-env-style="coral"]   { --env-body: #B33941; --env-pocket: #CC454E; --env-flap: #E05861; --env-border: #FFF8EC; --env-seal: #F0CE7D; }
+.envelope-btn[data-env-style="ivory"]   { --env-body: #E6DAC0; --env-pocket: #F5EBD6; --env-flap: #FFF8EC; --env-border: #C2993D; --env-seal: #8F1F32; }
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background-color: var(--env-body);
+  border: 2px solid var(--env-border);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* Card stays hidden inside until envelope opens */
+.env-card {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 76px;
+  border-radius: 6px;
+  background-color: #FFF8EC;
+  border: 2px solid #D4B46A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #142620;
+  padding: 0 6px;
+  text-align: center;
+  opacity: 0;
+  z-index: 2;
+  transition: transform calc(500ms * var(--anim-scale)) var(--ease-spring),
+              opacity 180ms ease;
+}
+
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Full lower pocket with crisp diagonal fold */
+.env-pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--env-pocket);
+  clip-path: polygon(0 4%, 50% 56%, 100% 4%, 100% 100%, 0 100%);
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.env-flap {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  height: 60px;
+  background-color: var(--env-flap);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  z-index: 4;
+  transition: transform calc(440ms * var(--anim-scale)) var(--ease-out);
+}
+
+.env-seal {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--env-seal);
+  border: 2px solid #FFF8EC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #101C19;
+  z-index: 5;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 220ms, opacity 220ms;
+}
+
+.envelope-btn[data-env-style="ivory"] .env-seal,
+.envelope-btn[data-env-style="gold"] .env-seal {
+  color: #FFF8EC;
+}
+
+.envelope-btn.is-opening .env-seal,
+.envelope-btn.is-opened .env-seal {
+  transform: translateX(-50%) scale(1.35);
+  opacity: 0;
+}
+
+.envelope-btn.is-opening .env-flap,
+.envelope-btn.is-opened .env-flap {
+  transform: rotateX(170deg);
+  z-index: 1;
+}
+
+.envelope-btn.is-opening .env-card {
+  opacity: 1;
+  transform: translateY(-48px);
+}
+
+.envelope-btn.is-opened {
+  opacity: 0.36;
+  transform: scale(0.94);
+}

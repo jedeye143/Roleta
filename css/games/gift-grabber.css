@@ -1,0 +1,731 @@
+/* ==========================================================================
+   Mode 4: Gift Grabber — Detailed Arcade Claw Cabinet (Zero Gradients)
+   ========================================================================== */
+
+.grabber-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Outer Arcade Machine Body */
+.claw-cabinet {
+  width: 100%;
+  max-width: 1040px;
+  border-radius: 22px 22px 14px 14px;
+  background-color: var(--accent-primary);
+  border: 4px solid var(--accent-gold);
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Illuminated Marquee */
+.claw-marquee {
+  height: 62px;
+  padding: 0 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--accent-primary);
+  border-bottom: 4px solid var(--accent-gold);
+}
+
+.claw-marquee__left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.claw-marquee__title {
+  font-size: clamp(1.1rem, 2.2vw, 1.48rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #FFF8EC;
+  text-transform: uppercase;
+}
+
+.claw-bulbs {
+  display: flex;
+  gap: 7px;
+}
+
+.claw-bulbs i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-gold-strong);
+  animation: clawBulb 0.9s ease-in-out infinite alternate;
+}
+
+.claw-bulbs i:nth-child(even) {
+  animation-delay: 0.45s;
+}
+
+.claw-status-led {
+  padding: 0.3rem 0.85rem;
+  border-radius: 6px;
+  background-color: #09130F;
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+/* Glass Display Window */
+.claw-machine {
+  position: relative;
+  height: clamp(350px, 48vh, 470px);
+  margin: 12px 14px 0;
+  border-radius: 10px 10px 4px 4px;
+  border: 3px solid #0C1A15;
+  background-color: #102820;
+  overflow: hidden;
+}
+
+.claw-backwall {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.claw-backwall i {
+  display: block;
+  width: 32px;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.028);
+}
+
+/* Subtle diagonal glass sheen strip */
+.claw-glass-strip {
+  position: absolute;
+  top: -50px;
+  left: 16%;
+  width: 64px;
+  height: 620px;
+  background-color: rgba(255, 255, 255, 0.035);
+  transform: rotate(22deg);
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* Steel Gantry Rail & Wheeled Trolley */
+.claw-rail {
+  position: absolute;
+  top: 24px;
+  left: 18px;
+  right: 18px;
+  height: 12px;
+  border-radius: 4px;
+  background-color: #D8D0C2;
+  border: 2px solid #595247;
+  z-index: 3;
+}
+
+.claw-carriage {
+  position: absolute;
+  top: 12px;
+  left: 52%;
+  transform: translateX(-50%);
+  width: 60px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left calc(860ms * var(--anim-scale)) cubic-bezier(0.42, 0, 0.25, 1);
+}
+
+.claw-head {
+  position: relative;
+  width: 54px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: var(--accent-gold);
+  border: 2px solid #4A3610;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+}
+
+.claw-head::before,
+.claw-head::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #142620;
+  border: 2px solid #FFF8EC;
+}
+
+/* Pendulum sway when trolley moves */
+.claw-pendulum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  transition: transform 280ms ease-out;
+}
+
+.claw-carriage.is-moving-right .claw-pendulum {
+  transform: rotate(-7deg);
+}
+
+.claw-carriage.is-moving-left .claw-pendulum {
+  transform: rotate(7deg);
+}
+
+.claw-cable {
+  width: 5px;
+  height: 44px;
+  background-color: #E8E4DC;
+  border-left: 1px solid #8A8479;
+  border-right: 1px solid #8A8479;
+  transition: height calc(660ms * var(--anim-scale)) cubic-bezier(0.32, 0.08, 0.24, 1);
+}
+
+/* Articulated Mechanical SVG Claw */
+.claw-pincers {
+  position: relative;
+  width: 96px;
+  height: 66px;
+  display: flex;
+  justify-content: center;
+  transform-origin: top center;
+  transition: transform 280ms ease;
+}
+
+.claw-svg {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+  pointer-events: none;
+}
+
+.claw-jaw {
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.claw-jaw--left {
+  transform-origin: 41px 16px;
+  transform: rotate(0deg);
+}
+
+.claw-jaw--right {
+  transform-origin: 59px 16px;
+  transform: rotate(0deg);
+}
+
+.claw-pincers.is-open .claw-jaw--left {
+  transform: rotate(var(--claw-open-deg, 24deg));
+}
+
+.claw-pincers.is-open .claw-jaw--right {
+  transform: rotate(calc(var(--claw-open-deg, 24deg) * -1));
+}
+
+.claw-pincers.is-closed .claw-jaw--left {
+  transform: rotate(var(--claw-grip-deg, -10deg));
+}
+
+.claw-pincers.is-closed .claw-jaw--right {
+  transform: rotate(calc(var(--claw-grip-deg, -10deg) * -1));
+}
+
+/* Carried Gift (sits BEHIND the claw jaws at z-index 2 so the claw visibly grips it) */
+.claw-carried-wrap {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  z-index: 2;
+}
+
+.claw-carried-wrap.is-visible {
+  display: block;
+}
+
+.claw-carried-wrap.is-grab-pop {
+  animation: grabSnap 260ms var(--ease-spring);
+}
+
+.claw-carried-wrap.is-dropping {
+  animation: giftDropGravity calc(540ms * var(--anim-scale)) cubic-bezier(0.55, 0, 1, 0.65) forwards;
+}
+
+@keyframes grabSnap {
+  0% {
+    transform: translateX(-50%) scale(0.88);
+  }
+
+  50% {
+    transform: translateX(-50%) scale(1.06);
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes giftDropGravity {
+  0% {
+    transform: translateX(-50%) translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  45% {
+    transform: translateX(-50%) translateY(105px) scale(0.74) rotate(-6deg);
+    opacity: 1;
+  }
+
+  85% {
+    transform: translateX(-50%) translateY(205px) scale(0.58) rotate(-10deg);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(245px) scale(0.5) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+/* Prize Chute Box (front lip sits at z-index 6 so dropped gift falls INSIDE it) */
+.claw-chute {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+  width: 126px;
+  height: 112px;
+  border-radius: 10px 10px 0 0;
+  background-color: #07100C;
+  border: 3px solid var(--accent-gold);
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 18px;
+  gap: 5px;
+  z-index: 6;
+  color: var(--accent-gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+/* Dark top opening inside chute */
+.claw-chute::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  right: 10px;
+  height: 20px;
+  border-radius: 4px;
+  background-color: #020504;
+  border: 1px solid rgba(232, 200, 121, 0.35);
+}
+
+.claw-chute.is-receiving {
+  background-color: var(--accent-primary);
+  border-color: #FFF8EC;
+  color: #FFF8EC;
+}
+
+.claw-chute svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Layered Prize Pit (Back Row + Front Hero Row blended naturally) */
+.claw-pit-back {
+  position: absolute;
+  left: 175px;
+  right: 36px;
+  bottom: clamp(44px, 7.5vh, 72px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  z-index: 1;
+  opacity: 0.84;
+  transform: scale(0.92);
+  transform-origin: bottom center;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.claw-pit {
+  position: absolute;
+  left: 158px;
+  right: 22px;
+  bottom: 14px;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: 0;
+  z-index: 2;
+}
+
+/* Detailed Wide Gift Box Component (scales proportionally with --w-mult & --h-mult) */
+.claw-prize {
+  position: relative;
+  width: calc(clamp(96px, 9vw, 138px) * var(--w-mult, 1));
+  height: calc(clamp(72px, 10.5vh, 106px) * var(--h-mult, 1));
+  margin: 0 -4px;
+  transform: rotate(var(--p-tilt, 0deg));
+  flex-shrink: 0;
+  transition: opacity 180ms, transform 320ms var(--ease-spring);
+}
+
+.claw-prize.is-promoting {
+  animation: backToFrontHop calc(460ms * var(--anim-scale)) var(--ease-spring);
+}
+
+@keyframes backToFrontHop {
+  0% {
+    opacity: 0.65;
+    transform: translateY(-34px) scale(0.84);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Crisp Name Label on Each Gift */
+.claw-prize__name {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background-color: #FFF8EC;
+  border: 1px solid #C9AE6E;
+  color: #142620;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  z-index: 3;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.claw-prize__box {
+  position: absolute;
+  inset: 14px 3px 0 3px;
+  border-radius: 0 0 7px 7px;
+  background-color: var(--p-main, #9E2438);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top: none;
+  box-shadow: inset -7px 0 0 rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+/* Vertical + Horizontal Ribbons */
+.claw-prize__box::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 12px;
+  transform: translateX(-50%);
+  background-color: var(--p-ribbon, #F4DC9A);
+}
+
+.claw-prize__box::after {
+  content: '';
+  position: absolute;
+  inset: 44% 0 auto 0;
+  height: 9px;
+  background-color: var(--p-ribbon, #F4DC9A);
+}
+
+/* Overhanging Gift Lid */
+.claw-prize__lid {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  border-radius: 4px;
+  background-color: var(--p-lid, #BA2F46);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.claw-prize__lid::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 12px;
+  transform: translateX(-50%);
+  background-color: #FFF8EC;
+}
+
+/* Gift Bow */
+.claw-prize__bow {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 14px;
+}
+
+.claw-prize__bow::before,
+.claw-prize__bow::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 12px;
+  border: 3px solid #FFF8EC;
+  border-radius: 50% 50% 10% 50%;
+}
+
+.claw-prize__bow::before {
+  left: 0;
+  transform: rotate(-16deg);
+}
+
+.claw-prize__bow::after {
+  right: 0;
+  transform: scaleX(-1) rotate(-16deg);
+}
+
+/* Paper Gift Tag */
+.claw-prize__tag {
+  position: absolute;
+  top: 16px;
+  right: 8px;
+  width: 14px;
+  height: 16px;
+  border-radius: 2px 2px 4px 4px;
+  background-color: #FFF8EC;
+  border: 1px solid #C9AE6E;
+  transform: rotate(10deg);
+  z-index: 2;
+}
+
+.claw-prize.is-targeted {
+  transform: translateY(-4px);
+}
+
+.claw-prize.is-grabbed {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.claw-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background-color: var(--accent-gold);
+  border-top: 2px solid #FFF8EC;
+  z-index: 4;
+}
+
+/* Built-in Physical Arcade Control Deck */
+.claw-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 15px 24px;
+  background-color: #161F1C;
+  border-top: 4px solid var(--accent-gold);
+}
+
+.claw-joystick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.claw-stick-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #090E0C;
+  border: 2px solid #595247;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.claw-stick-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--accent-primary-hover);
+  border: 2px solid #FFF8EC;
+  transition: transform 220ms ease;
+}
+
+.claw-stick-wrap.tilt-right .claw-stick-knob {
+  transform: translateX(8px);
+}
+
+.claw-stick-wrap.tilt-left .claw-stick-knob {
+  transform: translateX(-8px);
+}
+
+.claw-stick-wrap.tilt-down .claw-stick-knob {
+  transform: translateY(8px);
+}
+
+.claw-deck-note {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg-band-muted);
+}
+
+.claw-deck-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.claw-coin-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #0D1412;
+  border: 1px solid #4A443A;
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.claw-coin-slot::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: var(--accent-gold);
+}
+
+.claw-arcade-btn {
+  padding: 0.82rem 2.2rem;
+  border: 3px solid #FFF8EC;
+  border-radius: 999px;
+  background-color: var(--accent-gold);
+  color: #142620;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 5px 0 var(--accent-gold-lip);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 140ms ease;
+}
+
+.claw-arcade-btn:hover:not(:disabled) {
+  background-color: var(--accent-gold-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--accent-gold-lip);
+}
+
+.claw-arcade-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--accent-gold-lip);
+}
+
+.claw-arcade-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes clawBulb {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .claw-machine {
+    height: 290px;
+    margin: 10px 10px 0;
+  }
+
+  .claw-bulbs,
+  .claw-pit-back,
+  .claw-coin-slot {
+    display: none;
+  }
+
+  .claw-chute {
+    width: 76px;
+    height: 76px;
+    left: 10px;
+    font-size: 0.65rem;
+  }
+
+  .claw-pit {
+    left: 94px;
+    right: 10px;
+  }
+
+  .claw-prize {
+    width: 44px;
+    height: 44px;
+  }
+
+  .claw-prize__bow,
+  .claw-prize__tag {
+    display: none;
+  }
+
+  .claw-deck {
+    padding: 12px 14px;
+  }
+
+  .claw-deck-note {
+    display: none;
+  }
+
+  .claw-arcade-btn {
+    flex: 1;
+    padding: 0.72rem 1rem;
+    font-size: 0.88rem;
+  }
+}

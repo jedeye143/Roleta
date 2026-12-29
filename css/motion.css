@@ -1,0 +1,272 @@
+/* ==========================================================================
+   GIFT FEST! — 2026 Year End Thanksgiving Motion Graphic Presentation Screen
+   Cohesive Heavenly Blue, Sunlight Gold & White Broadcast Composition
+   ========================================================================== */
+
+.motion-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 58% 62% at 24% 52%, rgba(255, 246, 214, 0.92) 0%, rgba(235, 243, 255, 0.65) 36%, transparent 70%),
+    radial-gradient(circle at 52% 45%, #EBF3FD 0%, #B7D4F5 36%, #4577C4 72%, #143678 100%);
+  color: #0F2B63;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vh, 52px) clamp(20px, 4vw, 64px);
+}
+
+/* Soft Warm Sunlight Halo Behind Cross */
+.motion-sunlight {
+  position: absolute;
+  top: 14%;
+  left: 2%;
+  width: 56vmax;
+  height: 56vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 249, 224, 0.88) 0%, rgba(255, 232, 168, 0.36) 38%, transparent 68%);
+  pointer-events: none;
+  z-index: 1;
+  animation: sunPulse 7s ease-in-out infinite alternate;
+}
+
+/* Soft Blurred Diagonal Sunbeams from Top-Left */
+.motion-beams {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.52;
+  animation: beamShift 14s ease-in-out infinite alternate;
+}
+
+/* 60fps Drifting Golden Bokeh & Star Glints Canvas */
+.motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Left Foreground Scene: Tall Cross, White Lily, Mist & Open Bible */
+.motion-left-scene {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(320px, 38vw, 640px);
+  height: clamp(420px, 88vh, 860px);
+  pointer-events: none;
+  z-index: 3;
+}
+.motion-left-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Bottom-Right Botanical Leaves */
+.motion-right-leaves {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: clamp(180px, 23vw, 350px);
+  height: clamp(200px, 34vh, 390px);
+  pointer-events: none;
+  z-index: 3;
+  transform-origin: bottom right;
+  animation: leafSway 6.5s ease-in-out infinite alternate;
+}
+
+/* Center-Right Typography + Curved Ribbon + Shooting Star */
+.motion-hero {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1240px;
+  margin-left: clamp(0px, 16vw, 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 2026 Row with Flanking Gold Burst Dashes */
+.motion-year-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 32px);
+  animation: yearPop 900ms var(--ease-out) both;
+}
+
+.motion-burst {
+  width: clamp(48px, 6vw, 84px);
+  height: clamp(48px, 6vw, 84px);
+  animation: burstPulse 2.8s ease-in-out infinite alternate;
+}
+
+.motion-year {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: clamp(6rem, 14.5vw, 13.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: #0E2F6B;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* Script "Year End" */
+.motion-yearend {
+  font-family: 'Brush Script MT', 'Segoe Script', 'Palatino Linotype', Georgia, cursive;
+  font-style: italic;
+  font-size: clamp(5.2rem, 12.5vw, 11.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  white-space: nowrap;
+  color: #0C285C;
+  margin-top: -0.04em;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.68);
+  animation: textFloatIn 950ms var(--ease-out) 140ms both;
+}
+
+/* Curved Dark-Blue Ribbon + "Thanksgiving" + Glowing Shooting Star */
+.motion-ribbon-wrap {
+  position: relative;
+  width: clamp(380px, 70vw, 1120px);
+  margin-top: -0.35rem;
+  animation: ribbonReveal 1050ms var(--ease-out) 240ms both;
+}
+
+.motion-ribbon-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 14px 24px rgba(10, 28, 66, 0.42));
+}
+
+.motion-ribbon-title {
+  font-family: 'Brush Script MT', 'Segoe Script', 'Palatino Linotype', Georgia, cursive;
+  font-style: italic;
+  font-weight: 700;
+  fill: #FFFFFF;
+}
+
+.motion-star-twinkle {
+  transform-origin: 655px 70px;
+  animation: starTwinkle 2.4s ease-in-out infinite;
+}
+
+/* Rotating Bible Verse Beneath Ribbon */
+.motion-verse-wrap {
+  margin-top: clamp(14px, 2.4vh, 28px);
+  max-width: 1020px;
+  min-height: clamp(135px, 18vh, 195px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  transition: opacity 480ms ease, transform 480ms ease;
+}
+.motion-verse-wrap.is-fading {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.motion-verse-text {
+  font-family: Georgia, 'Palatino Linotype', serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0E2B61;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.motion-verse-ref {
+  font-family: Georgia, 'Palatino Linotype', serif;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 700;
+  font-style: italic;
+  color: #1A4385;
+}
+
+/* Discreet Host Controls Bar (completely hidden on TV window) */
+.motion-controls {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(11, 29, 66, 0.88);
+  border: 2px solid rgba(232, 195, 104, 0.65);
+  box-shadow: 0 8px 24px rgba(10, 24, 54, 0.35);
+}
+
+.motion-controls .btn--ghost {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+.motion-controls .btn--ghost:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+body.is-tv-window .motion-controls {
+  display: none !important;
+}
+
+/* Keyframes */
+@keyframes sunPulse {
+  from { opacity: 0.82; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1.06); }
+}
+@keyframes beamShift {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to   { transform: translate(2%, 1%) rotate(1.5deg); }
+}
+@keyframes leafSway {
+  from { transform: rotate(-1.5deg); }
+  to   { transform: rotate(2deg); }
+}
+@keyframes burstPulse {
+  from { opacity: 0.75; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1.06); }
+}
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(0.92) rotate(0deg); opacity: 0.9; }
+  50%      { transform: scale(1.16) rotate(8deg); opacity: 1; }
+}
+@keyframes yearPop {
+  from { opacity: 0; transform: scale(0.86) translateY(14px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes textFloatIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ribbonReveal {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 960px) {
+  .motion-hero { margin-left: 0; }
+  .motion-left-scene { opacity: 0.35; width: 240px; height: 340px; }
+  .motion-controls { left: 50%; right: auto; transform: translateX(-50%); width: calc(100% - 24px); border-radius: 14px; }
+}

@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Mode 11: Treasure Vault — Golden-Trimmed Treasure Chests (Zero Gradients)
+   ========================================================================== */
+
+.chest-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.chest-grid {
+  width: 100%;
+  max-width: 1360px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5) var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.chest-btn {
+  position: relative;
+  width: 128px;
+  height: 112px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  transition: transform 200ms var(--ease-spring), opacity 220ms;
+}
+
+.chest-btn:hover:not(:disabled):not(.is-opening) {
+  transform: translateY(-7px) scale(1.06);
+}
+
+/* Rich wood & jewel variants */
+.chest-btn[data-cvariant="0"] { --ch-wood: #6E4119; --ch-lid: #8A5322; --ch-trim: #E8C879; }
+.chest-btn[data-cvariant="1"] { --ch-wood: #781D2E; --ch-lid: #96263B; --ch-trim: #F0CE7D; }
+.chest-btn[data-cvariant="2"] { --ch-wood: #184C3B; --ch-lid: #20634E; --ch-trim: #F0CE7D; }
+.chest-btn[data-cvariant="3"] { --ch-wood: #1D3E6E; --ch-lid: #26518F; --ch-trim: #E0ECF7; }
+.chest-btn[data-cvariant="4"] { --ch-wood: #54245C; --ch-lid: #6D3078; --ch-trim: #F0CE7D; }
+
+.chest-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  right: 12%;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.34);
+}
+
+.chest-base {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  right: 8px;
+  height: 54px;
+  border-radius: 6px 6px 10px 10px;
+  background-color: var(--ch-wood);
+  border: 3px solid var(--ch-trim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chest-base::before,
+.chest-base::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background-color: var(--ch-trim);
+}
+.chest-base::before { left: 16px; }
+.chest-base::after { right: 16px; }
+
+.chest-lid {
+  position: absolute;
+  top: 14px;
+  left: 6px;
+  right: 6px;
+  height: 40px;
+  border-radius: 26px 26px 4px 4px;
+  background-color: var(--ch-lid);
+  border: 3px solid var(--ch-trim);
+  transform-origin: center top;
+  transition: transform calc(460ms * var(--anim-scale)) var(--ease-spring), opacity 300ms;
+  z-index: 3;
+}
+
+.chest-lid::before,
+.chest-lid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background-color: var(--ch-trim);
+}
+.chest-lid::before { left: 16px; }
+.chest-lid::after { right: 16px; }
+
+.chest-lock {
+  position: relative;
+  z-index: 4;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background-color: #101C19;
+  border: 2px solid var(--ch-trim);
+  color: #FFF8EC;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -12px;
+}
+
+.chest-btn.is-shaking {
+  animation: chestShake 520ms ease-in-out;
+}
+
+.chest-btn.is-opening .chest-lid {
+  transform: translateY(-24px) rotateX(62deg);
+  opacity: 0.2;
+}
+
+@keyframes chestShake {
+  0%, 100% { transform: rotate(0deg) scale(1.06); }
+  20% { transform: rotate(-6deg) scale(1.1); }
+  40% { transform: rotate(6deg) scale(1.1); }
+  60% { transform: rotate(-4deg) scale(1.08); }
+  80% { transform: rotate(4deg) scale(1.08); }
+}
+
+@media (max-width: 600px) {
+  .chest-btn { width: 104px; height: 94px; }
+  .chest-base { height: 46px; }
+  .chest-lid { height: 34px; top: 12px; }
+}
